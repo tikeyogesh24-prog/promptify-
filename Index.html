@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PROMPTIFY AI – Advanced Prompt Library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    padding:20px;
+    font-family:Arial, sans-serif;
+    background:#000;
+    color:#fff;
+}
+h1{
+    text-align:center;
+    color:#FFD700;
+    letter-spacing:2px;
+}
+#search{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    border-radius:10px;
+    border:none;
+    margin:20px 0;
+}
+.box{
+    background:#111;
+    border:1px solid #FFD700;
+    border-radius:15px;
+    padding:15px;
+    margin-bottom:15px;
+}
+textarea{
+    width:100%;
+    height:160px;
+    background:#000;
+    color:#fff;
+    border:1px solid #333;
+    border-radius:10px;
+    padding:10px;
+    font-size:14px;
+}
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    background:#FFD700;
+    color:#000;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>PROMPTIFY AI</h1>
+
+<input id="search" type="text" placeholder="Search prompt..." onkeyup="searchPrompt()">
+
+<div class="box">
+<textarea>
+Act as a professional content writer. Write a long, SEO-optimized, human-like article with emotional storytelling, real-life examples, H1–H3 headings, FAQs, and a powerful conclusion. Avoid AI-detection patterns and write naturally.
+</textarea>
+<button onclick="copyPrompt(this)">COPY PROMPT</button>
+</div>
+
+<div class="box">
+<textarea>
+Act as a senior software engineer. Analyze the problem deeply, design an optimized solution, write clean and commented code, explain logic step by step, and suggest improvements for scalability and performance.
+</textarea>
+<button onclick="copyPrompt(this)">COPY PROMPT</button>
+</div>
+
+<div class="box">
+<textarea>
+Act as a digital marketing expert. Create a complete growth strategy including content ideas, viral reel hooks, captions, hashtags, posting schedule, audience psychology, and monetization methods.
+</textarea>
+<button onclick="copyPrompt(this)">COPY PROMPT</button>
+</div>
+
+<div class="box">
+<textarea>
+Act as a startup mentor. Generate profitable business ideas with problem statement, solution, target audience, revenue model, marketing strategy, and long-term vision.
+</textarea>
+<button onclick="copyPrompt(this)">COPY PROMPT</button>
+</div>
+
+<div class="box">
+<textarea>
+Act as a teacher for beginners. Explain complex technical topics in very simple language using analogies, step-by-step breakdown, practical examples, and a short summary.
+</textarea>
+<button onclick="copyPrompt(this)">COPY PROMPT</button>
+</div>
+
+<script>
+function copyPrompt(btn){
+    const t = btn.previousElementSibling;
+    t.select();
+    t.setSelectionRange(0,99999);
+    document.execCommand("copy");
+    alert("Prompt Copied 🔥");
+}
+
+function searchPrompt(){
+    let input = document.getElementById("search").value.toLowerCase();
+    let boxes = document.getElementsByClassName("box");
+    for(let i=0;i<boxes.length;i++){
+        let text = boxes[i].innerText.toLowerCase();
+        boxes[i].style.display = text.includes(input) ? "block" : "none";
+    }
+}
+</script>
+
+</body>
+</html>
